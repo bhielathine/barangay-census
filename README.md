@@ -19,7 +19,7 @@ frontend/   index.html, app.js, style.css, assets/          -> http://localhost:
 3. Terminal 2 (cmd), frontend:
    ```
    cd frontend
-   D:\xampp\php\php.exe -S localhost:3000
+   C:\xampp\php\php.exe -S localhost:3000
    ```
 4. Open http://localhost:3000 (use `localhost`, not `127.0.0.1`).
 
