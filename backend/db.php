@@ -13,12 +13,11 @@ function db(): PDO {
     if (!$d->query("SHOW TABLES LIKE 'users'")->fetch()) {
         $d->exec(file_get_contents(__DIR__ . '/database/schema.sql'));
         $d->exec("INSERT INTO barangays(name) VALUES ('Demo Barangay')");
-        $s = $d->prepare('INSERT INTO users(username,password_hash,role,barangay_id,full_name,purok) VALUES(?,?,?,?,?,?)');
-        foreach ([['admin', 'super', null, 'Super Administrator', null], ['secretary', 'secretary', 1, 'Demo Secretary', null],
-                  ['captain', 'captain', 1, 'Demo Captain', null], ['enumerator', 'enumerator', 1, 'Demo Enumerator', 'Purok 1']] as [$u, $r, $b, $n, $p])
-            $s->execute([$u, password_hash($u . '123', PASSWORD_DEFAULT), $r, $b, $n, $p]);
+        $s = $d->prepare('INSERT INTO users(username,password_hash,role,barangay_id,full_name) VALUES(?,?,?,?,?)');
+        foreach ([['admin', 'super', null, 'Super Administrator'], ['secretary', 'secretary', 1, 'Demo Secretary'],
+                  ['captain', 'captain', 1, 'Demo Captain'], ['enumerator', 'enumerator', 1, 'Demo Enumerator']] as [$u, $r, $b, $n])
+            $s->execute([$u, password_hash($u . '123', PASSWORD_DEFAULT), $r, $b, $n]);
     }
-    if (!$d->query("SHOW COLUMNS FROM residents LIKE 'photo'")->fetch()) $d->exec('ALTER TABLE residents ADD photo VARCHAR(60) NULL'); // upgrade for databases made before photos
     return $d;
 }
 function q(string $sql, array $a = []): PDOStatement { $s = db()->prepare($sql); $s->execute($a); return $s; }
