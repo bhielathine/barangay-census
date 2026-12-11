@@ -179,7 +179,11 @@ barangay-census/
 
 **1. Start MySQL.** Open the XAMPP Control Panel and click **Start** next to MySQL. The database `barangay_census` is created and filled with demo data automatically on the first request, so you do not import anything.
 
-**2. Add the seal.** Copy the City seal to `frontend/assets/Dasma_City_Logo.png`. The app still works without it.
+**2. Clone Repository.** From VS Code, open Source Control and clone this repository, create new folder and name it "barangay-census".
+
+```
+https://github.com/bhielathine/barangay-census.git
+```
 
 **3. Start the backend (Terminal 1).** Open a terminal (in VS Code: View > Terminal, or `Ctrl + `` `), then:
 
