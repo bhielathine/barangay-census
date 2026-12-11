@@ -185,7 +185,7 @@ barangay-census/
 https://github.com/bhielathine/barangay-census.git
 ```
 
-**3. Start the backend (Terminal 1).** Open a terminal (in VS Code: View > Terminal, or `Ctrl + `` `), then:
+**3. Start the backend (Terminal 1).** Open a terminal (in VS Code: View > Terminal, or `Ctrl + `` `), then click the drop down next to **+** and select Command Prompt then run these:
 
 ```
 cd backend
@@ -194,7 +194,7 @@ C:\xampp\php\php.exe -S localhost:5000
 
 Leave it running. It should print `PHP Development Server (http://localhost:5000) started`.
 
-**4. Start the frontend (Terminal 2).** Click the **+** icon for a second terminal, then:
+**4. Start the frontend (Terminal 2).** Click the **+** icon for a second Command Prompt, then:
 
 ```
 cd frontend
